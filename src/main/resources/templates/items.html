@@ -12,6 +12,14 @@
     <form id="main">
     </form>
     <div class="container p-2">
+        <div class="alert alert-success alert-dismissible fade show" role="alert" th:if="${importMessage}">
+            <span th:text="${importMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" th:if="${importError}">
+            <span th:text="${'Ошибка импорта: ' + importError}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
         <div class="row p-2">
             <div class="col">
                 <div class="hstack gap-3">
@@ -48,6 +56,17 @@
                         <label for="pageSize">На странице</label>
                     </div>
                 </div>
+            </div>
+        </div>
+        <div class="row p-2">
+            <div class="col">
+                <form method="post" th:action="@{/items/import}" enctype="multipart/form-data"
+                      class="d-flex gap-2 align-items-center justify-content-end">
+                    <label for="importFile" class="form-label mb-0 small text-muted">Импорт товаров (CSV):</label>
+                    <input id="importFile" type="file" name="file" accept=".csv,text/csv"
+                           class="form-control form-control-sm w-auto" required>
+                    <button type="submit" class="btn btn-outline-primary btn-sm text-nowrap">Загрузить</button>
+                </form>
             </div>
         </div>
         <div class="row p-2" th:each="itemsRow : ${items}">

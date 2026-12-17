@@ -7,6 +7,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.yandex.practicum.mymarket.dto.Paging;
+import ru.yandex.practicum.mymarket.service.ItemImportService;
 import ru.yandex.practicum.mymarket.service.ItemService;
 
 import java.util.HashMap;
@@ -27,6 +28,9 @@ class ItemControllerTest {
 
     @MockitoBean
     private ItemService itemService;
+
+    @MockitoBean
+    private ItemImportService itemImportService;
 
     @Test
     @DisplayName("GET / должен вызывать сервис и возвращать шаблон 'items'")

@@ -2,22 +2,29 @@ package ru.yandex.practicum.mymarket.controller;
 
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ru.yandex.practicum.mymarket.entity.Item;
+import ru.yandex.practicum.mymarket.service.ItemImportException;
+import ru.yandex.practicum.mymarket.service.ItemImportService;
 import ru.yandex.practicum.mymarket.service.ItemService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
+import java.io.IOException;
 import java.util.Map;
 
 @Controller
 public class ItemController {
 
     private final ItemService itemService;
+    private final ItemImportService itemImportService;
 
-    public ItemController(ItemService itemService) {
+    public ItemController(ItemService itemService, ItemImportService itemImportService) {
         this.itemService = itemService;
+        this.itemImportService = itemImportService;
     }
 
     @GetMapping({"/", "/items"})
@@ -124,5 +131,27 @@ public class ItemController {
         model.addAttribute("total", result.get("total"));
 
         return "cart";
+    }
+
+    @PostMapping("/items/import")
+    public String importItems(
+            @RequestParam("file") MultipartFile file,
+            RedirectAttributes redirectAttributes
+    ) {
+        if (file == null || file.isEmpty()) {
+            redirectAttributes.addFlashAttribute("importError", "Выберите CSV-файл с товарами");
+            return "redirect:/items";
+        }
+
+        try {
+            int imported = itemImportService.importFromCsv(file.getInputStream());
+            redirectAttributes.addFlashAttribute("importMessage", "Импортировано товаров: " + imported);
+        } catch (IOException e) {
+            redirectAttributes.addFlashAttribute("importError", "Не удалось прочитать файл: " + e.getMessage());
+        } catch (ItemImportException e) {
+            redirectAttributes.addFlashAttribute("importError", e.getMessage());
+        }
+
+        return "redirect:/items";
     }
 }

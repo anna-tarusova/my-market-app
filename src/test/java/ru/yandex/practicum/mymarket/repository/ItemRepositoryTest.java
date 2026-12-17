@@ -8,6 +8,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import ru.yandex.practicum.mymarket.entity.Item;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
@@ -20,7 +22,6 @@ class ItemRepositoryTest {
     @Test
     @DisplayName("Должен находить товары по части названия или описания, игнорируя регистр")
     void shouldFindItemsByTitleOrDescriptionIgnoreCase() {
-        // Arrange
         Item item1 = new Item();
         item1.setTitle("Красный Мяч");
         item1.setDescription("Игрушка для собак");
@@ -31,14 +32,36 @@ class ItemRepositoryTest {
         item2.setDescription("Развивающая игрушка");
         itemRepository.save(item2);
 
-        // Act
         Page<Item> result = itemRepository.findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
                 "игруш", "игруш", PageRequest.of(0, 10)
         );
 
-        // Assert
         assertThat(result.getContent()).hasSize(2);
         assertThat(result.getContent()).extracting(Item::getTitle)
                 .containsExactlyInAnyOrder("Красный Мяч", "Синий Кубик");
+    }
+
+    @Test
+    @DisplayName("Должен находить только товары с положительным количеством")
+    void shouldFindItemsWithPositiveCount() {
+        Item inCart = new Item();
+        inCart.setTitle("В корзине");
+        inCart.setDescription("Описание");
+        inCart.setImgPath("images/ball.svg");
+        inCart.setPrice(100);
+        inCart.setCount(2);
+        itemRepository.save(inCart);
+
+        Item notInCart = new Item();
+        notInCart.setTitle("Не в корзине");
+        notInCart.setDescription("Описание");
+        notInCart.setImgPath("images/ball.svg");
+        notInCart.setPrice(100);
+        notInCart.setCount(0);
+        itemRepository.save(notInCart);
+
+        List<Item> result = itemRepository.findByCountGreaterThan(0);
+
+        assertThat(result).extracting(Item::getTitle).containsExactly("В корзине");
     }
 }

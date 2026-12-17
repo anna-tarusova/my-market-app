@@ -104,11 +104,15 @@ docker run --rm -p 8080:8080 --name my-market-app my-market-app
 ./mvnw test
 ```
 
-Покрыты три уровня приложения:
+Покрыты сервисы, контроллеры, репозитории и сквозные сценарии:
 
-- `ItemControllerTest` — `@WebMvcTest` для контроллера витрины;
-- `ItemServiceImplTest` — `@SpringBootTest` с моками репозитория;
-- `ItemRepositoryTest` — `@DataJpaTest` для поиска по названию/описанию.
+- `ItemServiceImplTest` — `@SpringBootTest`: выдача страницы с параметрами по умолчанию, группировка по 3, поиск/сортировка/пагинация, изменение количества (`PLUS`/`MINUS`/`DELETE`), ошибки, корзина и итоговая сумма.
+- `OrderServiceImplTest` — `@SpringBootTest`: список заказов, заказ по id, оформление заказа из корзины и обнуление количеств, пустая корзина.
+- `ItemImportServiceImplTest` — модульные тесты CSV-импорта: заголовок, кавычки, необязательное количество, ошибки с номером строки и атомарность.
+- `ItemControllerTest` — `@WebMvcTest`: витрина `/` и `/items`, карточка товара, изменение количества с сохранением фильтров, корзина, импорт CSV (успех и ошибки).
+- `OrderControllerTest` — `@WebMvcTest`: список заказов, страница заказа, `POST /buy`.
+- `ItemRepositoryTest` — `@DataJpaTest`: поиск по названию/описанию без учёта регистра, выборка товаров с положительным количеством.
+- `ShopFlowIntegrationTest` — `@SpringBootTest` + `MockMvc`: рендеринг витрины из `data.sql`, полный сценарий «добавил в корзину → купил → страница заказа → список заказов», импорт CSV через HTTP.
 
 ## HTTP-эндпоинты
 

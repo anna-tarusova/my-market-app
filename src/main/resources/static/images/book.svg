@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#8e24aa"/>
+  <path d="M85 80h100a20 20 0 0 1 20 20v120H105a20 20 0 0 1-20-20z" fill="#ffffff"/>
+  <path d="M205 100h10a15 15 0 0 1 0 30h-10M85 80h15v140H85z" fill="none" stroke="#8e24aa" stroke-width="8"/>
+  <path d="M120 115h60M120 140h60M120 165h40" stroke="#8e24aa" stroke-width="7" stroke-linecap="round"/>
+  <text x="150" y="260" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Книга</text>
+</svg>

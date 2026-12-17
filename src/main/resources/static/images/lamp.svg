@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#f9a825"/>
+  <path d="M150 65l-55 95h110z" fill="#ffffff"/>
+  <path d="M150 160v40" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <rect x="105" y="200" width="90" height="14" rx="7" fill="#ffffff"/>
+  <path d="M115 150h70" stroke="#f9a825" stroke-width="6" stroke-linecap="round"/>
+  <text x="150" y="260" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Лампа</text>
+</svg>

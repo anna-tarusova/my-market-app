@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#00838f"/>
+  <rect x="95" y="70" width="110" height="145" rx="22" fill="#ffffff"/>
+  <rect x="112" y="95" width="76" height="70" rx="10" fill="#00838f"/>
+  <path d="M120 70v-12a10 10 0 0 1 20 0v12M160 70v-12a10 10 0 0 1 20 0v12" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+  <rect x="112" y="180" width="76" height="16" rx="8" fill="#00838f"/>
+  <text x="150" y="260" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">Рюкзак</text>
+</svg>

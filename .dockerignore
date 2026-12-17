@@ -1,0 +1,12 @@
+target/
+.idea/
+.git/
+.gitignore
+.gitattributes
+.vscode/
+*.iml
+*.iws
+*.ipr
+README.md
+Readme.md
+.DS_Store

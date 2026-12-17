@@ -57,7 +57,9 @@
                         <img th:src="${'/'+item.imgPath}" class="card-img-top" alt="Нет изображения">
                     </a>
                     <div class="card-body">
-                        <h5 class="card-title" th:text="${item.title}"></h5>
+                        <h5 class="card-title">
+                            <a class="link-dark text-decoration-none" th:href="${'/items/'+item.id}" th:text="${item.title}"></a>
+                        </h5>
                         <h5>
                             <span class="badge text-bg-success justify-content-end" th:text="${item.price}+' руб.'"></span>
                         </h5>
@@ -72,7 +74,8 @@
                                 <button type="submit" class="btn btn-outline-secondary" name="action" value="MINUS">-</button>
                                 <span th:text="${item.count}"></span>
                                 <button type="submit" class="btn btn-outline-secondary" name="action" value="PLUS">+</button>
-                                <button type="submit" class="btn btn-warning ms-auto bi bi-cart4" name="action" value="PLUS" th:if="${item.count==0}"></button>
+                                <button type="submit" class="btn btn-danger ms-auto bi bi-trash" name="action" value="DELETE" title="Удалить из корзины" th:if="${item.count>0}"></button>
+                                <button type="submit" class="btn btn-warning ms-auto bi bi-cart4" name="action" value="PLUS" title="Добавить в корзину" th:if="${item.count==0}"></button>
                             </div>
                         </form>
                     </div>

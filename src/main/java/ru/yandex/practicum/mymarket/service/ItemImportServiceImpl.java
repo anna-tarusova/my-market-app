@@ -16,6 +16,9 @@ import java.util.List;
 @Service
 public class ItemImportServiceImpl implements ItemImportService {
 
+    private static final List<String> HEADER_FIELDS =
+            List.of("title", "description", "imgpath", "price", "count");
+
     private final ItemRepository itemRepository;
 
     public ItemImportServiceImpl(ItemRepository itemRepository) {
@@ -40,6 +43,7 @@ public class ItemImportServiceImpl implements ItemImportService {
             String line;
             int lineNumber = 0;
             boolean firstLine = true;
+            boolean headerChecked = false;
 
             while ((line = reader.readLine()) != null) {
                 lineNumber++;
@@ -52,8 +56,11 @@ public class ItemImportServiceImpl implements ItemImportService {
                 }
 
                 List<String> fields = parseCsvLine(line, lineNumber);
-                if (isHeader(fields)) {
-                    continue;
+                if (!headerChecked) {
+                    headerChecked = true;
+                    if (isHeader(fields)) {
+                        continue;
+                    }
                 }
                 items.add(toItem(fields, lineNumber));
             }
@@ -68,7 +75,15 @@ public class ItemImportServiceImpl implements ItemImportService {
     }
 
     private boolean isHeader(List<String> fields) {
-        return !fields.isEmpty() && "title".equalsIgnoreCase(fields.get(0));
+        if (fields.size() < 4 || fields.size() > HEADER_FIELDS.size()) {
+            return false;
+        }
+        for (int i = 0; i < fields.size(); i++) {
+            if (!HEADER_FIELDS.get(i).equalsIgnoreCase(fields.get(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private Item toItem(List<String> fields, int lineNumber) {

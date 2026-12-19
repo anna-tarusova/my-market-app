@@ -61,17 +61,38 @@ class ItemImportServiceImplTest {
     }
 
     @Test
-    @DisplayName("Должен импортировать CSV без строки-заголовка")
+    @DisplayName("Должен импортировать CSV без заголовка, даже если название товара — title")
     @SuppressWarnings("unchecked")
     void shouldImportItemsWithoutHeader() {
-        String csv = "Товар,Описание,images/ball.svg,100\n";
+        String csv = "title,Описание,images/ball.svg,100\n";
 
         int imported = importService.importFromCsv(stream(csv));
 
         assertThat(imported).isEqualTo(1);
         ArgumentCaptor<List<Item>> captor = ArgumentCaptor.forClass(List.class);
         verify(itemRepository).saveAll(captor.capture());
-        assertThat(captor.getValue().get(0).getTitle()).isEqualTo("Товар");
+
+        List<Item> items = captor.getValue();
+        assertThat(items).hasSize(1);
+        assertThat(items.get(0).getTitle()).isEqualTo("title");
+    }
+
+    @Test
+    @DisplayName("Должен распознавать заголовок только при совпадении всех колонок")
+    @SuppressWarnings("unchecked")
+    void shouldRecognizeHeaderOnlyByFullColumnMatch() {
+        String csv = "TITLE,DESCRIPTION,IMGPATH,PRICE,COUNT\n"
+                + "Товар,Описание,images/ball.svg,100,0\n";
+
+        int imported = importService.importFromCsv(stream(csv));
+
+        assertThat(imported).isEqualTo(1);
+        ArgumentCaptor<List<Item>> captor = ArgumentCaptor.forClass(List.class);
+        verify(itemRepository).saveAll(captor.capture());
+
+        List<Item> items = captor.getValue();
+        assertThat(items).hasSize(1);
+        assertThat(items.get(0).getTitle()).isEqualTo("Товар");
     }
 
     @Test
